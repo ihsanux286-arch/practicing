@@ -1,3 +1,5 @@
+const input =document.querySelector("#task-input");
+const addBtn =document.querySelector("#add-task");
 const tasks = [
     { text: "read", done: true },
     { text: "write", done: false },
@@ -13,3 +15,13 @@ function render() {
     }
 }
 render();
+addBtn.addEventListener("click", () =>{
+    const text = input.value;
+    if (text === "") {
+        return;
+    }
+    tasks.push({ text: text, done: false });
+    input.value = "";
+    render();
+
+});
