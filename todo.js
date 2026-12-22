@@ -10,7 +10,19 @@ function render() {
     list.textContent = "";
     for (const task of tasks) {
         const li = document.createElement("li");
-        li.textContent = task.text;
+        const span = document.createElement("span");
+        span.textContent = task.text;
+
+    if (task.done = task.done) {                           
+    span.classList.add("done");
+    }
+
+    span.addEventListener("click", () => {
+        task.done = !task.done;                   
+        render();
+});
+
+li.appendChild(span);
 
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Delete";
