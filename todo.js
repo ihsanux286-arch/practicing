@@ -1,6 +1,6 @@
 const input =document.querySelector("#task-input");
 const addBtn =document.querySelector("#add-task");
-const tasks = [
+let tasks = [
     { text: "read", done: true },
     { text: "write", done: false },
     { text: "eat", done: true }
@@ -11,6 +11,15 @@ function render() {
     for (const task of tasks) {
         const li = document.createElement("li");
         li.textContent = task.text;
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.addEventListener("click", () => {
+      tasks = tasks.filter((t) => t !== task);
+      render();
+    });
+
+    li.appendChild(deleteBtn);
         list.appendChild(li);
     }
 }
@@ -25,3 +34,7 @@ addBtn.addEventListener("click", () =>{
     render();
 
 });
+deleteBtn.addEventListener("click", () =>{
+    tasks = tasks.filter((t) => t !== task);
+    render();
+})
