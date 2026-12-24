@@ -1,5 +1,7 @@
 const input =document.querySelector("#task-input");
 const addBtn =document.querySelector("#add-task");
+
+
 let tasks = [
     { text: "read", done: true },
     { text: "write", done: false },
@@ -8,12 +10,16 @@ let tasks = [
 const list = document.querySelector("#todo-list");
 function render() {
     list.textContent = "";
+    const heading = document.querySelector("#heading");
+    const left = tasks.filter((task) => !task.done).length;
+    heading.textContent = `Tasks left: ${left}`;
+
     for (const task of tasks) {
         const li = document.createElement("li");
         const span = document.createElement("span");
         span.textContent = task.text;
 
-    if (task.done = task.done) {                           
+    if (task.done) {                           
     span.classList.add("done");
     }
 
@@ -46,7 +52,3 @@ addBtn.addEventListener("click", () =>{
     render();
 
 });
-deleteBtn.addEventListener("click", () =>{
-    tasks = tasks.filter((t) => t !== task);
-    render();
-})
