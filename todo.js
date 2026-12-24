@@ -2,12 +2,16 @@ const input =document.querySelector("#task-input");
 const addBtn =document.querySelector("#add-task");
 
 
-let tasks = [
-    { text: "read", done: true },
-    { text: "write", done: false },
-    { text: "eat", done: true }
-];
+let tasks = [];
+const saved = localStorage.getItem("tasks");
+if (saved !== null) {
+    tasks = JSON.parse(saved);
+}
+
 const list = document.querySelector("#todo-list");
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
 function render() {
     list.textContent = "";
     const heading = document.querySelector("#heading");
@@ -50,5 +54,5 @@ addBtn.addEventListener("click", () =>{
     tasks.push({ text: text, done: false });
     input.value = "";
     render();
-
+saveTasks();
 });
