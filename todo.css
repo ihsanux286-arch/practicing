@@ -1,4 +1,144 @@
 .done {
   text-decoration: line-through;
   color: gray;
+}/* ===== 1. Page basics ===== */
+
+/* Make width/height include padding and border, so sizes are predictable */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #222;
+  max-width: 480px;          /* the app is never wider than 480px */
+  margin: 40px auto;         /* auto on the sides centers it */
+  padding: 0 16px;           /* space on the edges for phones */
+}
+
+h1 {
+  text-align: center;
+  color: #1f3a5f;
+  margin-bottom: 20px;
+}
+
+
+/* ===== 2. Add-task form (input + button in a row) ===== */
+
+.add-form {
+  display: flex;             /* puts the children in a row */
+  gap: 8px;                  /* space between them */
+  margin-bottom: 20px;
+}
+
+#task-input {
+  flex: 1;                   /* the input takes all the remaining width */
+  padding: 10px 12px;
+  border: 1px solid #ccd3da;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+/* When you click into the input */
+#task-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+#add-task {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: #3b82f6;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;           /* pointer hand on hover */
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+#add-task:hover {
+  background-color: #2563eb; /* darker blue when the mouse is over it */
+}
+
+#add-task:active {
+  transform: scale(0.97);    /* tiny "press" effect while clicking */
+}
+
+
+/* ===== 3. The task list ===== */
+
+#todo-list {
+  list-style: none;          /* removes the bullets */
+  padding: 0;
+  margin: 0;
+}
+
+#todo-list li {
+  display: flex;
+  justify-content: space-between;  /* text on the left, Delete on the right */
+  align-items: center;
+  gap: 12px;
+  background-color: white;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border: 1px solid #e3e7eb;
+  border-radius: 8px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+/* Hover effect: the task lifts up a little and gets a shadow */
+#todo-list li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* The task text (the span you click to mark it done) */
+#todo-list span {
+  flex: 1;
+  cursor: pointer;
+}
+
+#todo-list span:hover {
+  color: #3b82f6;
+}
+
+/* Done tasks: line through and gray. Written as span.done so it
+   beats the hover color above. */
+#todo-list span.done {
+  text-decoration: line-through;
+  color: #9aa4ae;
+}
+
+
+/* ===== 4. The Delete button ===== */
+
+#todo-list li button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #fee2e2;
+  color: #b91c1c;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+#todo-list li button:hover {
+  background-color: #dc2626;
+  color: white;
+}
+
+
+/* ===== 5. Small screens (phones) ===== */
+
+@media (max-width: 480px) {
+  body {
+    margin: 20px auto;
+  }
+
+  .add-form {
+    flex-direction: column;  /* input above the button */
+  }
 }
