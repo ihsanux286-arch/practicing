@@ -5,6 +5,11 @@ async function getWeather(city) {
     const geoResponse = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1`);
     const geoData = await geoResponse.json();
     console.log(geoData);
+    if (!geoData.results) { 
+    weatherInfo.textContent = "City not found";
+    return;
+
+}
     const place = geoData.results[0];
 const weatherResponse = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current_weather=true`);
 const weatherData = await weatherResponse.json();
@@ -15,4 +20,5 @@ weatherInfo.textContent = `${city}: ${weatherData.current_weather.temperature} Â
 searchBtn.addEventListener("click", () => {
   getWeather(cityInput.value);
 });
+
 
