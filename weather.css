@@ -1,0 +1,166 @@
+/* ===== 0. Colors: change these to change the whole look ===== */
+
+:root {
+  /* page background (a gradient from top-left to bottom-right) */
+  --page-from: #1e1b4b;      /* deep indigo */
+  --page-to: #0f766e;        /* deep teal */
+
+  /* left half (temperature) */
+  --temp-from: #fb923c;      /* orange */
+  --temp-to: #e11d48;        /* rose red */
+
+  /* right half (wind) */
+  --wind-from: #22d3ee;      /* cyan */
+  --wind-to: #4f46e5;        /* indigo */
+
+  /* Other combinations to try (replace the pairs above):
+     Sunset:  temp  #fbbf24 -> #ef4444   wind  #a78bfa -> #6366f1
+     Forest:  temp  #facc15 -> #16a34a   wind  #5eead4 -> #0ea5e9
+     Mono:    temp  #64748b -> #1e293b   wind  #94a3b8 -> #334155
+  */
+}
+
+
+/* ===== 1. Page basics ===== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;                 /* top part first, then the halves */
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: white;
+  background: linear-gradient(135deg, var(--page-from), var(--page-to));
+  background-attachment: fixed;           /* the gradient stays still while scrolling */
+}
+
+
+/* ===== 2. Top part: heading, search and message ===== */
+
+.top {
+  padding: 28px 16px 12px;
+  text-align: center;
+}
+
+.top h1 {
+  margin: 0 0 18px;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* The search box looks like frosted glass */
+#city {
+  width: 60%;
+  max-width: 300px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;                   /* fully rounded ends */
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 16px;
+  backdrop-filter: blur(6px);
+}
+
+#city::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+#city:focus {
+  outline: none;
+  border-color: white;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+
+#search {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 999px;
+  background: white;
+  color: #1e1b4b;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+#search:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+#search:active {
+  transform: scale(0.97);
+}
+
+/* The message line: city name, "City not found", errors */
+#result {
+  margin-top: 16px;
+  min-height: 30px;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+
+/* ===== 3. The two halves ===== */
+
+.weather {
+  flex: 1;                                /* takes all the remaining height */
+  display: flex;                          /* the two halves side by side */
+  gap: 16px;
+  padding: 12px 16px 16px;
+}
+
+.half {
+  flex: 1;                                /* each half is exactly 50% */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border-radius: 28px;                    /* big rounded corners */
+  text-align: center;
+  font-size: clamp(26px, 5.5vw, 60px);
+  font-weight: 700;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3),
+              inset 0 1px 0 rgba(255, 255, 255, 0.35);   /* soft light edge on top */
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Hover effect: the half lifts up */
+.half:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4),
+              inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+#temp {
+  background: linear-gradient(160deg, var(--temp-from), var(--temp-to));
+}
+
+#wind {
+  background: linear-gradient(160deg, var(--wind-from), var(--wind-to));
+}
+
+/* Before the first search (or after an error) each half shows a faint label */
+#temp:empty::before {
+  content: "Temperature";
+  font-size: 0.45em;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+#wind:empty::before {
+  content: "Wind";
+  font-size: 0.45em;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
